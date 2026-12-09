@@ -26,12 +26,6 @@
   --sans: "Josefin Sans", "Century Gothic", Futura, sans-serif;
   --serif: "Source Serif 4", Cambria, "Times New Roman", Georgia, serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #0E0D0A; --paper: #1A1712; --ink: #E2CC98; --muted: #B3A07A;
-  }
-}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #0E0D0A; --paper: #1A1712; --ink: #E2CC98; --muted: #B3A07A;
@@ -88,10 +82,6 @@ h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; }
 .toggle .sun { display: none; }
 :root[data-theme="dark"] .toggle .sun { display: block; }
 :root[data-theme="dark"] .toggle .moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .toggle .sun { display: block; }
-  :root:not([data-theme="light"]) .toggle .moon { display: none; }
-}
 
 .intro { grid-area: intro; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 56px; padding-bottom: 56px; }
 .intro h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
@@ -290,8 +280,7 @@ dialog.sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transpar
   const root = document.documentElement;
   const btn = document.getElementById("toggle");
   const isDark = () => {
-    const t = root.getAttribute("data-theme");
-    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return root.getAttribute("data-theme") === "dark";
   };
   const sync = () => { btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); };
   btn.addEventListener("click", () => {
