@@ -217,7 +217,7 @@ dialog.sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transpar
     <nav aria-label="Main">
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="resume.pdf">Resume</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
     <button class="toggle" id="toggle" type="button" aria-label="Switch to dark mode">
@@ -230,14 +230,14 @@ dialog.sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transpar
     <h1>Ana Sofia Galindo</h1>
     <p class="lead">Data analyst and UTSA CS Honors grad, working in SQL, Python, Excel and Power BI.</p>
     <span class="date">Louisville, KY · Open to remote roles</span>
-    <p class="cap"><a href="resume.pdf">Resume</a></p>
+    <p class="cap"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></p>
   </div>
 
   <main class="work" id="main">
     <section id="work" aria-labelledby="work-title">
       <div class="work-head">
         <h2 id="work-title">Projects</h2>
-        <a class="sans" href="https://github.com/oliv3xx">GitHub</a>
+        <a class="sans" href="https://github.com/oliv3xx" target="_blank" rel="noopener">GitHub</a>
       </div>
 
       <ul class="panels" id="panels"></ul>
@@ -255,8 +255,8 @@ dialog.sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transpar
     <h2 id="contact-title">Contact</h2>
     <ul class="lines">
       <li><a href="mailto:galindosofia0304@gmail.com"><span>Email</span><span>galindosofia0304@gmail.com</span></a></li>
-      <li><a href="https://www.linkedin.com/in/ana-sofia-galindo1"><span>LinkedIn</span><span>ana-sofia-galindo1</span></a></li>
-      <li><a href="https://github.com/oliv3xx"><span>GitHub</span><span>oliv3xx</span></a></li>
+      <li><a href="https://www.linkedin.com/in/ana-sofia-galindo1" target="_blank" rel="noopener"><span>LinkedIn</span><span>ana-sofia-galindo1</span></a></li>
+      <li><a href="https://github.com/oliv3xx" target="_blank" rel="noopener"><span>GitHub</span><span>oliv3xx</span></a></li>
     </ul>
   </section>
   </div>
@@ -491,9 +491,9 @@ function render(p) {
   body.innerHTML = `
     <h2 id="sheet-title">${p.title}</h2>
     <p class="summary">${p.summary}</p>
-    <ul class="links">${p.links.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul>
+    <ul class="links">${p.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>
     <dl class="facts-row">${p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-    ${p.images.length ? `<div class="gallery">${p.images.map(i => `<figure><a href="${i.src}"><img src="${i.src}" alt="${i.alt}" loading="lazy"></a><figcaption>${i.cap}</figcaption></figure>`).join("")}</div>` : ""}
+    ${p.images.length ? `<div class="gallery">${p.images.map(i => `<figure><a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${i.alt}" loading="lazy"></a><figcaption>${i.cap}</figcaption></figure>`).join("")}</div>` : ""}
     ${p.blocks.map(([h, c]) => `<div class="block"><h3>${h}</h3><div>${/^<(ul|ol|div)/.test(c) ? c : `<p>${c}</p>`}</div></div>`).join("")}
   `;
 }
