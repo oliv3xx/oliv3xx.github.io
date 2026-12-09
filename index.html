@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Sofia Galindo · Data Analyst</title>
+<meta name="claude:search" content="A personal portfolio website for a data analyst, laid out like an editorial magazine page. Thin black rules divide a full-width tan paper page into a header, an intro, a grid of black project panels that open a detailed project sheet with images, files and findings, an about section with a drop cap and ruled contact lines. Light and dark mode. Also called a resume site or personal homepage.">
+<meta name="description" content="Data analyst and UTSA CS Honors grad, working in SQL, Python, Excel and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme before paint to avoid a flash
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #DDD2B8;
+  --paper: #D6C08F;
+  --ink: #15130F;
+  --muted: #4A402E;
+  --sans: "Josefin Sans", "Century Gothic", Futura, sans-serif;
+  --serif: "Source Serif 4", Cambria, "Times New Roman", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0E0D0A; --paper: #1A1712; --ink: #E2CC98; --muted: #B3A07A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0E0D0A; --paper: #1A1712; --ink: #E2CC98; --muted: #B3A07A;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 16px; font-family: var(--sans); text-decoration: none; z-index: 20; }
+.skip:focus { top: 16px; }
+
+.sans { font-family: var(--sans); }
+.cap { font-family: var(--sans); text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 600; }
+.date { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; margin: 0; }
+
+/* The ruled frame: 1px gaps over an ink background draw every line */
+.frame {
+  min-height: 100vh;
+  background: var(--ink); display: grid; gap: 1px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas: "head" "intro" "work" "bottom" "foot";
+}
+.foot { align-self: stretch; align-items: end; }
+/* Rules run edge to edge; content stays in a centered 1200px column */
+.frame > * { background: var(--paper); padding: 32px max(clamp(20px, 4vw, 56px), calc((100% - 1200px) / 2)); }
+.bottom { grid-area: bottom; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); padding-top: 0 !important; padding-bottom: 0 !important; }
+.bottom > section { padding: 40px 0; }
+.bottom .about { padding-right: 48px; }
+.bottom .contact { border-left: 1px solid var(--ink); padding-left: 48px; }
+
+.head { grid-area: head; display: flex; align-items: center; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+.head .brand { display: inline-flex; color: var(--ink); margin-right: auto; }
+.head .brand svg { width: 34px; height: 34px; }
+.head ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.head ul a { font-family: var(--sans); font-size: 15px; text-decoration: none; }
+.head ul a:hover { text-decoration: underline; }
+.toggle {
+  display: grid; place-items: center; background: none; border: 0; border-left: 1px solid var(--ink); color: var(--ink);
+  padding: 0 0 0 20px; cursor: pointer; min-height: 44px; min-width: 44px;
+}
+.toggle svg { width: 20px; height: 20px; }
+.toggle:hover svg { transform: rotate(-15deg); }
+.toggle .sun { display: none; }
+:root[data-theme="dark"] .toggle .sun { display: block; }
+:root[data-theme="dark"] .toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .toggle .moon { display: none; }
+}
+
+.intro { grid-area: intro; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-top: 56px; padding-bottom: 56px; }
+.intro h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
+.intro .lead { margin: 0; font-size: 21px; line-height: 1.4; font-style: italic; max-width: 46ch; }
+.intro .cap { margin: 6px 0 0; }
+
+
+.work { grid-area: work; }
+.work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.work h2 { font-size: 22px; text-transform: uppercase; letter-spacing: .06em; }
+.panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.panel {
+  position: relative; background: var(--ink); color: var(--paper);
+  padding: 20px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: transform .15s;
+}
+.panel:hover, .panel:focus-within { transform: translate(-2px, -2px); }
+.panel h3 { font-size: 17px; line-height: 1.3; }
+.panel h3 button { all: unset; cursor: pointer; color: var(--paper); }
+.panel h3 button::after { content: ""; position: absolute; inset: 0; }
+.panel:has(h3 button:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
+.panel .open { font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.panel p { margin: 0; font-size: 15px; line-height: 1.5; opacity: .9; }
+.panel .card-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: auto; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); }
+.panel .tools { font-family: var(--sans); font-size: 12px; }
+.panel .more { font-family: var(--sans); font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; opacity: .8; }
+.panel:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+.panel .shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; display: block; border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); }
+
+.about h2, .contact h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+.about p { margin: 0 0 12px; max-width: 60ch; }
+.about p:first-of-type::first-letter {
+  float: left; font-family: var(--serif); font-size: 64px; line-height: .85; font-weight: 600;
+  padding: 6px 10px 0 0;
+}
+
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { border-bottom: 1px solid var(--ink); }
+.lines a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0 6px; min-height: 44px; align-items: end; text-decoration: none; font-size: 15px; }
+.lines a span:first-child { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.lines a:hover span:last-child { text-decoration: underline; }
+.lines a { flex-wrap: wrap; }
+.lines a span:last-child { margin-left: auto; overflow-wrap: anywhere; text-align: right; }
+
+.foot { grid-area: foot; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+
+
+/* Project sheet */
+dialog.sheet {
+  width: min(880px, calc(100% - 32px)); max-height: calc(100% - 48px); padding: 0;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+}
+dialog.sheet::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); }
+.sheet-top {
+  position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px;
+}
+.close { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; background: none; border: 0; color: var(--ink); cursor: pointer; min-height: 44px; padding: 0; }
+.close:hover { text-decoration: underline; }
+.sheet-body { padding: 32px; }
+.sheet h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.1; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+.sheet .summary { font-style: italic; font-size: 19px; line-height: 1.45; margin: 0 0 20px; max-width: 60ch; }
+.sheet .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 28px; padding: 0; list-style: none; }
+.sheet .links a { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; display: inline-flex; min-height: 44px; align-items: center; }
+.gallery { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0 0 32px; }
+.gallery figure { margin: 0; }
+.gallery .img { aspect-ratio: 16 / 10; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--sans); font-size: 12px; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+.gallery img { width: 100%; display: block; border: 1px solid var(--ink); }
+.gallery figcaption { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 6px; }
+.facts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 0 0 28px; }
+.facts-row div { padding: 12px 16px 12px 0; }
+.facts-row dt { font-family: var(--sans); font-size: 12px; color: var(--muted); }
+.facts-row dd { margin: 2px 0 0; font-size: 15px; }
+.block { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.block:last-child { border-bottom: 0; }
+.block h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; padding-top: 4px; }
+.block p, .block ul { margin: 0; }
+.block ul, .block ol { margin: 0; padding-left: 1.2em; }
+.block .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.tbl { overflow-x: auto; }
+.block table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.block th { font-family: var(--sans); font-size: 12px; font-weight: 600; text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.block td { padding: 7px 12px 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); vertical-align: top; }
+.block li { margin-bottom: 6px; }
+@media (max-width: 680px) {
+  dialog.sheet { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; box-shadow: none; }
+  .sheet-top, .sheet-body { padding-left: 20px; padding-right: 20px; }
+  .block { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+
+/* Placeholder marker: delete these spans once you fill in the real content */
+.ph { outline: 1px dashed #B42318; outline-offset: 2px; }
+:root[data-theme="dark"] .ph { outline-color: #F97066; }
+
+/* Tablet */
+@media (max-width: 960px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phone */
+@media (max-width: 680px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frame > * { padding: 24px 20px; }
+  .head { gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+  .head .brand svg { width: 28px; height: 28px; }
+  .head ul { gap: 14px; }
+  .head ul a { font-size: 14px; }
+  .toggle { padding-left: 14px; min-width: 38px; }
+  .intro { padding-top: 40px; padding-bottom: 40px; }
+  .panels { grid-template-columns: 1fr; }
+  .bottom { grid-template-columns: 1fr; }
+  .bottom .about { padding-right: 0; }
+  .bottom .contact { border-left: 0; border-top: 1px solid var(--ink); padding-left: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="frame" id="top">
+  <header class="head">
+    <a class="brand" href="#top" aria-label="Ana Sofia Galindo, home">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 10c5-2 10-2 16 2v20c-6-4-11-4-16-2z"/>
+        <path d="M36 10c-5-2-10-2-16 2v20c6-4 11-4 16-2z"/>
+        <path d="M9 25v-4M13 26v-8M27 26v-6M31 25v-9" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="resume.pdf">Resume</a></li>
+      </ul>
+    </nav>
+    <button class="toggle" id="toggle" type="button" aria-label="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </header>
+
+  <div class="intro">
+    <h1>Ana Sofia Galindo</h1>
+    <p class="lead">Data analyst and UTSA CS Honors grad, working in SQL, Python, Excel and Power BI.</p>
+    <span class="date">Louisville, KY · Open to remote roles</span>
+    <p class="cap"><a href="resume.pdf">Resume</a></p>
+  </div>
+
+  <main class="work" id="main">
+    <section id="work" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title">Projects</h2>
+        <a class="sans" href="https://github.com/oliv3xx">GitHub</a>
+      </div>
+
+      <ul class="panels" id="panels"></ul>
+    </section>
+  </main>
+
+  <div class="bottom">
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p>I graduated summa cum laude from the Computer Science Honors program at UTSA in 2026, and I'm looking for a data analyst role.</p>
+    <p>Outside of work I read a lot and follow wildlife conservation, which is how two of my projects started.</p>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <ul class="lines">
+      <li><a href="mailto:galindosofia0304@gmail.com"><span>Email</span><span>galindosofia0304@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/ana-sofia-galindo1"><span>LinkedIn</span><span>ana-sofia-galindo1</span></a></li>
+      <li><a href="https://github.com/oliv3xx"><span>GitHub</span><span>oliv3xx</span></a></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer class="foot date">
+    <span>© 2026 Ana Sofia Galindo</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top">
+    <span class="date" id="sheet-kind"></span>
+    <button class="close" id="close" type="button">Close ✕</button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+
+<script>
+{
+  const root = document.documentElement;
+  const btn = document.getElementById("toggle");
+  const isDark = () => {
+    const t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const sync = () => { btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); };
+  btn.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    sync();
+  });
+  sync();
+
+const GH = "https://github.com/oliv3xx";
+const BRANCH = { TravelBooking: "master", "goodreads-books-analysis": "master" };
+const blob = (repo, path) => `${GH}/${repo}/blob/${BRANCH[repo] || "main"}/${path}`;
+const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+const table = (head, rows) => `<div class="tbl"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+const projects = [
+  {
+    id: "wildlife-strikes",
+    title: "FAA Wildlife Strikes",
+    kind: "Excel + Power BI",
+    card: "Which species, flight phases and seasons cause the most aircraft damage, and what should Louisville's airport prioritize?",
+    tools: "Excel, Power BI",
+    summary: "Which wildlife species, flight phases, and times of year are most likely to damage aircraft, and what should an airport like Louisville (SDF) prioritize?",
+    facts: [["Data", "FAA National Wildlife Strike Database"], ["Scope", "172,625 strikes, 2016 to 2025"], ["Tools", "Excel, Power BI"]],
+    links: [["GitHub repo", `${GH}/wildlife-strikes`], ["Excel workbook", blob("wildlife-strikes", "excel/wildlife_strikes.xlsx")], ["Power BI file", blob("wildlife-strikes", "powerbi/wildlife-strikes.pbix")], ["Working notes", blob("wildlife-strikes", "notes.md")]],
+    images: [
+      { src: "images/wildlife-powerbi.png", alt: "Power BI dashboard with strike totals, damage rate by species, month and flight phase", cap: "Power BI version, with filters for state, airport and year" },
+      { src: "images/wildlife-excel.png", alt: "Excel dashboard with key findings and charts of damaging strikes", cap: "Excel version" },
+    ],
+    blocks: [
+      ["Key findings", list([
+        "<strong>Large animals cause the most damage.</strong> Turkey vultures, Canada geese, white-tailed deer and black vultures rank highest for both total damaging strikes and damage per strike. Deer strikes damage the aircraft 74.5% of the time.",
+        "<strong>Fall is the highest-risk season.</strong> Damaging strikes peak September through November, with October highest (947). Winter has fewer strikes, but more of them cause damage.",
+        "<strong>Approach and climb are the riskiest phases an airport can influence.</strong> Approach has the most damaging strikes overall (2,649).",
+        "<strong>Many strikes are never identified.</strong> 34% nationally are recorded as \"unknown bird,\" compared with 62% at SDF, where unknown birds caused 49 of 57 damaging strikes.",
+      ])],
+      ["Recommendation for SDF", `<ol><li>Improve species identification, since most of SDF's damaging strikes can't be traced to a species</li><li>Until local data improves, focus on the species that cause the most damage nationally: vultures, geese and deer</li><li>Concentrate mitigation in September through November</li></ol>`],
+      ["The data", "Downloaded from the FAA in November 2026: 360,607 strikes. I analyzed the 172,625 from 2016 to 2025 and left out 2026 because the year is incomplete."],
+      ["What I did", list([
+        "Profiled every column for missing values before cleaning",
+        "Cleaned in Power Query: filtered years, set data types, labeled blanks as Unknown, and added damage severity, airport location and month columns",
+        "Checked the damage fields for contradictions (none found)",
+        "Analyzed damage by species, month, flight phase and airport, then looked at SDF to make a local recommendation",
+        "Rebuilt the dashboard in Power BI with DAX measures and filters by state, airport and year, and reconciled totals with the Excel version",
+      ])],
+      ["Key decisions", list([
+        "<strong>Switched from cost to damage.</strong> 98% of strikes have no cost recorded, so damage rate became the main measure.",
+        "<strong>Used damage rate, not just counts.</strong> Reporting is voluntary and most strikes cause no damage, so counts alone mislead.",
+        "<strong>Set minimum strike counts</strong> for species rankings: 50 nationally (the FAA/USDA research cutoff) and 10 at SDF.",
+        "<strong>Kept rows with missing values</strong> and labeled them Unknown so no damage data was lost.",
+      ])],
+      ["Limitations", list([
+        "Reporting is voluntary, so the data shows reported strikes, not all strikes",
+        "58% of strikes are missing both height and flight phase",
+        "Cost data is too incomplete to estimate financial impact",
+        "SDF has too few damaging strikes to rank species on its own",
+      ])],
+    ],
+  },
+  {
+    id: "nyt-best-sellers",
+    title: "NYT Best Sellers",
+    kind: "In progress",
+    card: "What separates a one-week bestseller from a long-runner? Collecting every weekly list since 2008.",
+    tools: "Python, pandas, NYT Books API",
+    summary: "What separates a one-week bestseller from a long-runner?",
+    facts: [["Data", "NYT Books API, hardcover fiction and nonfiction lists"], ["Range", "June 2008 to now, weekly"], ["Status", "Collecting data"]],
+    links: [["GitHub repo", `${GH}/nyt-bestseller-analysis`]],
+    images: [],
+    blocks: [
+      ["The questions", list(["Main: what separates a one-week bestseller from a long-runner?", "Supporting: when is the best time to release a book?", "Supporting: who controls the lists?"])],
+      ["Done so far", list([
+        "A collector that pulls each weekly list from the NYT Books API, walking back to June 2008 (the oldest list available)",
+        "Resumable: it stays under the API's 5-calls-per-minute limit, stops cleanly at the daily limit, and skips weeks already saved",
+        "A script that flattens the raw JSON into one row per book per week, with rank, weeks on list, title, author and publisher",
+      ])],
+      ["Next", "Analysis of the flattened data. Findings will go here when it's done."],
+    ],
+  },
+  {
+    id: "fda-510k-pipeline",
+    title: "FDA 510(k) Device Pipeline",
+    kind: "Data pipeline + LLM eval",
+    card: "Pulls every 2025 FDA 510(k) clearance, measures data quality, and tests whether an LLM can tag devices by specialty.",
+    tools: "Python, pandas, openFDA API, Gemini",
+    summary: "A pipeline that pulls every FDA 510(k) medical device clearance from 2025, measures how clean the data is, and tests whether an LLM can classify devices into medical specialties from the name alone.",
+    facts: [["Data", "3,225 FDA 510(k) clearances from 2025"], ["Model", "Gemini 3.5 Flash Lite"], ["Tools", "Python, pandas, openFDA API"]],
+    links: [["GitHub repo", `${GH}/fda-device-intelligence`], ["Eval results", blob("fda-device-intelligence", "data/processed/accuracy_comparison.csv")]],
+    images: [],
+    blocks: [
+      ["Why", "Medtech companies use FDA clearance data to track competitors and spot new products. To be useful, the data has to be clean (one company should count as one company) and well categorized. This project looks at both."],
+      ["Pipeline", table(["Step", "What it does"], [
+        ["Acquire", "Pulls all 2025 510(k) records from the openFDA API, 1,000 at a time"],
+        ["Flatten", "Converts nested JSON into a clean 8-column CSV"],
+        ["Data quality", "Checks completeness, duplicates, date ranges and company name variants"],
+        ["Sample", "Builds an eval set of 10 devices per specialty"],
+        ["Classify", "Sends device names to Gemini in batches of 20"],
+        ["Evaluate", "Scores accuracy overall and per specialty, and compares prompt versions"],
+      ])],
+      ["Data quality", list([
+        "0 duplicate IDs and 0 decision dates outside 2025",
+        "Some missing product codes were stored as empty strings, so a null check missed them. Fixed the pipeline to treat both as missing.",
+        "63 records (2%) list their specialty as \"Unknown\"; left out of the eval since there's no right answer",
+        "Company names: 2,036 raw spellings became 1,993 after normalizing case, punctuation and legal suffixes",
+      ])],
+      ["LLM accuracy", table(["Prompt", "Tuning sample", "Held-out sample"], [["v1", "64.7%", "68.9%"], ["v2", "72.1%", ""], ["v3", "74.2%", "72.6%"]]) + `<p class="note">19 specialties, so random guessing would score about 5%.</p>`],
+      ["What the eval showed", list([
+        "<strong>Part of the gain was overfitting.</strong> v3 beat v1 by about 10 points on the tuning sample, but about 4 on a fresh sample.",
+        "<strong>The targeted fixes held up.</strong> On the held-out sample, Neurology and Anesthesiology each improved 30 points.",
+        "<strong>Fixing one category can break another.</strong> A v2 rule pulled bronchoscopes out of ENT; v3 fixed it.",
+        "<strong>Many \"errors\" reflect how the FDA files devices,</strong> like TENS units under Neurology. The model's guesses were often reasonable.",
+      ])],
+    ],
+  },
+  {
+    id: "healthcare-data-sources",
+    title: "Healthcare Data Source Evaluation",
+    kind: "Research + memo",
+    card: "Compares three free CMS datasets to decide which one a medtech sales team should add first.",
+    tools: "Python, pandas, REST APIs",
+    summary: "A medtech sales team wants to find Kentucky providers to target. Which public dataset should they add first?",
+    facts: [["Sources", "Open Payments, Medicare Providers, NPI Registry"], ["Records", "26,000+ pulled for Kentucky"], ["Tools", "Python, pandas, REST APIs"]],
+    links: [["GitHub repo", `${GH}/healthcare-data-source-eval`], ["Read the memo", blob("healthcare-data-source-eval", "memo.md")], ["Scorecard", blob("healthcare-data-source-eval", "output/scorecard.csv")]],
+    images: [],
+    blocks: [
+      ["Recommendation", "Add <strong>CMS Open Payments</strong> first, use the <strong>NPI Registry</strong> as the lookup layer that ties sources together, and hold <strong>Medicare</strong> for phase 2."],
+      ["Scorecard", table(["Source", "Complete", "Joinable", "Fresh", "Coverage", "Sales value", "Weighted"], [
+        ["Open Payments", "5", "5", "3", "3", "5", "<strong>4.40</strong>"],
+        ["NPI Registry", "5", "5", "4", "5", "2", "<strong>4.10</strong>"],
+        ["Medicare Providers", "5", "4", "3", "3", "3", "<strong>3.65</strong>"],
+      ]) + `<p class="note">Weights: joinability and sales value 25% each, completeness 20%, freshness and coverage 15% each.</p>`],
+      ["Why", list([
+        "Open Payments is the only source that links a device company, a product and a provider in one row, the closest thing to a buying signal in public data",
+        "It's clean: 0.2% missing key fields, 0 duplicates, and 99.8% of payments link to an NPI",
+        "Medicare matched only 77.8% of paid providers, mostly because nurse practitioners and physician assistants often bill under a supervising doctor",
+        "All three sources were clean, so sales value and joinability decided it",
+      ])],
+      ["Risks", list(["Open Payments and Medicare run about a year behind (2024 data)", "44.3% of NPI records haven't been updated in 5+ years", "Based on a 5,000-row sample of Kentucky device payments; a full-state pull should come next"])],
+    ],
+  },
+  {
+    id: "goodreads-analysis",
+    title: "GoodReads Analysis",
+    kind: "Machine learning",
+    card: "What drives book ratings? Clustering and classification on 11,000+ GoodReads books, with a Power BI dashboard.",
+    tools: "Python, pandas, scikit-learn, Power BI",
+    summary: "Exploring patterns in book ratings and popularity across 11,123 books from the GoodReads dataset.",
+    facts: [["Data", "GoodReads Books dataset (Kaggle), 11,123 books"], ["Tools", "Python, pandas, scikit-learn, Power BI"]],
+    links: [["GitHub repo", `${GH}/goodreads-books-analysis`], ["Python script", blob("goodreads-books-analysis", "analysis.py")], ["Power BI file", blob("goodreads-books-analysis", "goodreads-dashboard.pbix")]],
+    images: [
+      { src: "images/goodreads-dashboard.png", alt: "Power BI dashboard of GoodReads book ratings", cap: "Power BI dashboard, filterable by language" },
+      { src: "images/goodreads-clusters.png", alt: "Scatter plot of books grouped into four clusters by rating and popularity", cap: "K-Means clusters by rating and popularity" },
+    ],
+    blocks: [
+      ["What I did", list([
+        "<strong>Linear regression</strong> predicting rating from page count and ratings count (R² = 0.03)",
+        "<strong>K-Means clustering</strong> into 4 groups: Blockbusters, Hidden Gems, Mainstream Middles and Underperformers",
+        "<strong>Random Forest</strong> predicting whether a book is highly rated (4.0+): 58% accuracy",
+        "<strong>Power BI dashboard</strong> with filtering by language",
+      ])],
+      ["What I found", list([
+        "Most books land between 3.5 and 4.5 stars",
+        "Page count and popularity are weak predictors of rating",
+        "The same series can show up in several clusters because of different editions, a reminder of how data quality affects ML results",
+      ])],
+    ],
+  },
+  {
+    id: "travel-booking-database",
+    title: "Travel Booking Database",
+    kind: "Team project",
+    card: "A normalized relational database for a travel booking platform, with triggers and a Python reporting script.",
+    tools: "MySQL, Python, pandas",
+    summary: "A relational database for a travel booking platform: customers, bookings, flights, hotels, car rentals, activities and payments.",
+    facts: [["Team", "4 people"], ["Tools", "MySQL, Python, pandas, matplotlib"]],
+    links: [["GitHub repo", `${GH}/TravelBooking`], ["ERD + data dictionary (PDF)", blob("TravelBooking", "final_documentation.pdf")], ["SQL queries + triggers", blob("TravelBooking", "final_team_DML.sql")]],
+    images: [
+      { src: "images/travel-monthly-revenue.png", alt: "Line chart of monthly revenue from the reporting script", cap: "Monthly revenue, from the Python report" },
+      { src: "images/travel-activity-popularity.png", alt: "Bar chart of activity popularity from the reporting script", cap: "Activity popularity" },
+    ],
+    blocks: [
+      ["What we built", list([
+        "A normalized schema with 8 tables and 5 junction tables, plus an ERD and data dictionary",
+        "Queries with JOINs, aggregates and subqueries for monthly booking trends, activity popularity and payments",
+        "An INSERT trigger that logs new bookings, and a DELETE trigger that cleans up related junction rows first",
+        "A Python script that pulls the data with pandas and saves revenue and activity charts, with credentials kept in a .env file",
+      ])],
+    ],
+  },
+];
+
+const panels = document.getElementById("panels");
+panels.innerHTML = projects.map(p => `
+  <li class="panel">
+    <h3><button type="button" data-id="${p.id}" aria-haspopup="dialog">${p.title}</button></h3>
+    <p>${p.card}</p>
+    <div class="card-foot"><span class="tools">${p.tools}</span><span class="more" aria-hidden="true">View project →</span></div>
+  </li>`).join("");
+
+const sheet = document.getElementById("sheet");
+const body = document.getElementById("sheet-body");
+const kind = document.getElementById("sheet-kind");
+let lastFocus = null;
+
+function render(p) {
+  kind.textContent = p.kind;
+  body.innerHTML = `
+    <h2 id="sheet-title">${p.title}</h2>
+    <p class="summary">${p.summary}</p>
+    <ul class="links">${p.links.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join("")}</ul>
+    <dl class="facts-row">${p.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    ${p.images.length ? `<div class="gallery">${p.images.map(i => `<figure><a href="${i.src}"><img src="${i.src}" alt="${i.alt}" loading="lazy"></a><figcaption>${i.cap}</figcaption></figure>`).join("")}</div>` : ""}
+    ${p.blocks.map(([h, c]) => `<div class="block"><h3>${h}</h3><div>${/^<(ul|ol|div)/.test(c) ? c : `<p>${c}</p>`}</div></div>`).join("")}
+  `;
+}
+
+function openProject(id, push) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  lastFocus = document.activeElement;
+  render(p);
+  if (!sheet.open) sheet.showModal();
+  body.parentElement.scrollTop = 0;
+  if (push && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+}
+function closeProject() {
+  if (sheet.open) sheet.close();
+}
+sheet.addEventListener("close", () => {
+  if (projects.some(p => "#" + p.id === location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  if (lastFocus) lastFocus.focus();
+});
+
+panels.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (b) openProject(b.dataset.id, true);
+});
+document.getElementById("close").addEventListener("click", closeProject);
+sheet.addEventListener("click", e => { if (e.target === sheet) closeProject(); });
+
+const fromHash = () => {
+  const id = location.hash.slice(1);
+  if (projects.some(p => p.id === id)) openProject(id, false);
+};
+window.addEventListener("hashchange", fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
